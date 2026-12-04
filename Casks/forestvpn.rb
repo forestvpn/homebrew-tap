@@ -1,13 +1,13 @@
 cask "forestvpn" do
-  version "4.10.1"
-  sha256 "2c83efa5a9834ed8657ace38470d6ba6da0b4f55256f055a2d9dae1374b4c37a"
+  version "4.11.0"
+  sha256 "77565ea70400b4e2f0c13d43a9b279f90ec9a3fcf13db99d46cf96f0c0a67301"
 
   # GitHub Releases of forestvpn/downloads, the mirror path: reachable wherever Homebrew itself is (brew fetches
   # from GitHub), free, and not a VPN brand domain an ISP can single out. Written by macos:publish's GitHub leg;
   # the same bytes are on downloads.fvpn.net and S3.
   url "https://github.com/forestvpn/downloads/releases/download/fvpn-downloads/macos/#{version}/ForestVPN_#{version}.dmg"
   name "ForestVPN"
-  desc "VPN client with a quantum-resistant tunnel"
+  desc "VPN with an ML-KEM-1024 post-quantum key exchange in current versions"
   homepage "https://fvpn.net/"
 
   livecheck do

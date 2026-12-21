@@ -1,6 +1,6 @@
 cask "forestvpn" do
-  version "4.12.1"
-  sha256 "27b20226908aee59ae3247a972401c976222272f5a24d949e13662ffa7720372"
+  version "4.13.0"
+  sha256 "88b6da6ef6027c6293ae8027601afe87acdea4cd60393741bc46776814895119"
 
   # GitHub Releases of forestvpn/downloads, the mirror path: reachable wherever Homebrew itself is (brew fetches
   # from GitHub), free, and not a VPN brand domain an ISP can single out. Written by macos:publish's GitHub leg;

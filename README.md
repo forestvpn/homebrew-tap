@@ -1,4 +1,6 @@
-# Homebrew tap for ForestVPN (direct Mac edition)
+# Homebrew tap for ForestVPN
+
+Two things: the app for Mac (a cask, below) and `fv`, the command line (a formula: `brew install forestvpn/tap/fv`).
 
 `brew install --cask forestvpn/tap/forestvpn` installs the Developer ID build of ForestVPN for Mac
 (the notarized DMG, downloaded from the GitHub Releases of `forestvpn/downloads`, docs/decisions/0134; the same bytes
@@ -12,6 +14,7 @@ The tap is the public repository `forestvpn/homebrew-tap`. This directory holds 
 ```
 packaging/homebrew/
   Casks/forestvpn.rb     # __VERSION__ / __SHA256__ placeholders; never committed filled in
+  Formula/fv.rb.in       # `fv`: task release:fv-tap renders it from releases.json into a checkout of the tap (docs/releasing.md)
   README.md              # this file; the tap repo carries a copy as its own README.md
 ```
 
@@ -30,13 +33,8 @@ says all of this. Homebrew's own core cask repo is not a target: it asks for not
 
 ```bash
 task macos:dmg VERSION=<APP>        # builds, notarizes and writes dist/macos/<v>/ForestVPN_<v>.dmg.sha256
-task macos:publish VERSION=<APP>    # the DMG must be live on both mirrors BEFORE the cask points at it
-# the cask downloads from GitHub Releases (owner 2026-10-20: free, and not a domain an ISP can single out). Publish the
-# SAME bytes there before the cask points at them; a release is never replaced, a fix is a new version:
-printf '%s  ForestVPN_<APP>.dmg\n' "$(cut -c1-64 dist/macos/<APP>/ForestVPN_<APP>.dmg.sha256)" > /tmp/ForestVPN_<APP>.dmg.sha256
-gh release create macos-<APP> --repo forestvpn/downloads --title "ForestVPN for Mac <APP> (<build>)" \
-  dist/macos/<APP>/ForestVPN_<APP>.dmg /tmp/ForestVPN_<APP>.dmg.sha256
-curl -sL https://github.com/forestvpn/downloads/releases/download/macos-<APP>/ForestVPN_<APP>.dmg | shasum -a 256   # == the .sha256
+task macos:publish VERSION=<APP>    # the DMG must be live on every mirror (both rclone mirrors and GitHub) BEFORE the cask points at it
+# publish also writes the DMG to GitHub Releases (the cask URL: tag fvpn-downloads/macos/<APP>), as its last leg
 task macos:cask VERSION=<APP>       # renders dist/macos/<v>/forestvpn.rb from that sha256
 # then, in a checkout of forestvpn/homebrew-tap:
 cp <fvpn>/dist/macos/<v>/forestvpn.rb Casks/forestvpn.rb

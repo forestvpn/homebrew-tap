@@ -2,19 +2,19 @@
 class Fv < Formula
   desc "ForestVPN command-line client"
   homepage "https://fvpn.net/"
-  version "0.36.0"
+  version "0.38.0"
   license :cannot_represent
 
   depends_on :macos
 
   if Hardware::CPU.arm?
-    url "https://github.com/forestvpn/downloads/releases/download/fvpn-downloads/fv-files/0.36.0/fv-0.36.0-macos-aarch64.tar.gz"
-    mirror "https://downloads.fvpn.net/fv-files/0.36.0/fv-0.36.0-macos-aarch64.tar.gz"
-    sha256 "baa7d0806b5fe407c278b20bf6c2d8c1ed68403c95d1d2224e88b133d3adfb44"
+    url "https://github.com/forestvpn/downloads/releases/download/fvpn-downloads/fv-files/0.38.0/fv-0.38.0-macos-aarch64.tar.gz"
+    mirror "https://downloads.fvpn.net/fv-files/0.38.0/fv-0.38.0-macos-aarch64.tar.gz"
+    sha256 "cc6ee25cfef7ea740144be852c8f573dc804d548924cbda7ec3709bae1c54d1d"
   else
-    url "https://github.com/forestvpn/downloads/releases/download/fvpn-downloads/fv-files/0.36.0/fv-0.36.0-macos-x86_64.tar.gz"
-    mirror "https://downloads.fvpn.net/fv-files/0.36.0/fv-0.36.0-macos-x86_64.tar.gz"
-    sha256 "4af5d49a3f83708d000977f2672fa00ee6b5d50612ac82d14cbbbc61bb40c197"
+    url "https://github.com/forestvpn/downloads/releases/download/fvpn-downloads/fv-files/0.38.0/fv-0.38.0-macos-x86_64.tar.gz"
+    mirror "https://downloads.fvpn.net/fv-files/0.38.0/fv-0.38.0-macos-x86_64.tar.gz"
+    sha256 "015c2d14d83a68e5cea1407d64560a055d293ff21ce8f2e857fb37b45f7b8ab7"
   end
 
   def install
@@ -41,10 +41,9 @@ class Fv < Formula
         sudo chown -R "$(id -un)" "$(brew --cellar fv)"
       After an upgrade start it again.
       macOS names the tunnel interface utunN: `sudo fv show` prints it.
-      fv takes neither your default route nor DNS. For a program that
-      you bind to the tunnel (`curl --interface utunN`),
-      give the tunnel its own route, again after each start:
-        sudo route -n add -inet -ifscope utunN default -interface utunN
+      fv takes neither your default route nor DNS. With `fv up`, a
+      program you bind to the tunnel (`curl --interface utunN`) goes
+      through it.
       To send all of this Mac through ForestVPN, use the ForestVPN app.
     EOS
   end
